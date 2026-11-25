@@ -22,7 +22,7 @@ export const site = {
     { label: "Events", href: "/events" },
   ],
   hero: {
-    title: "Coffee roasted down the street, poured by people who know your order",
+    title: "Coffee roasted down the street",
     intro:
       "Two cafes in Halverton and a roaster the size of a washing machine. We roast on Tuesdays and Fridays, so the beans in your cup are rarely more than a week old.",
   },
