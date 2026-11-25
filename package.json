@@ -1,0 +1,23 @@
+{
+  "name": "template-coffee-shop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A coffee shop website template built with Astro: menu, two cafes with live open hours, a roastery, events and an order-ahead link.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.4",
+    "@fontsource-variable/rethink-sans": "5.3.0",
+    "@fontsource/gloock": "5.3.0",
+    "astro": "7.4.10"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "packageManager": "pnpm@12.10.1"
+}

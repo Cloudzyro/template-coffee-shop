@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Page not found" description="That page isn't here.">
+  <section class="wrap nf">
+    <h1 class="display">Nothing brewing at this address</h1>
+    <p class="lede">The page may have moved. The menu and both cafes' hours are a click away.</p>
+    <p class="actions">
+      <a class="btn btn-primary" href="/">Home</a>
+      <a class="btn btn-quiet" href="/menu">Menu</a>
+    </p>
+  </section>
+</Base>
+<style>
+  .nf {
+    padding-top: clamp(64px, 12vw, 144px);
+    padding-bottom: clamp(64px, 12vw, 144px);
+  }
+  .lede {
+    margin-top: 20px;
+  }
+  .actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+  }
+</style>

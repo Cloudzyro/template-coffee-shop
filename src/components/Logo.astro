@@ -1,0 +1,10 @@
+---
+// The lantern mark: one solid glyph in the current color.
+interface Props { size?: number }
+const { size = 26 } = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 26 26" aria-hidden="true">
+  <path d="M10 3h6M13 3v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" />
+  <path d="M8 8.5 9.5 6h7L18 8.5V19l-1.5 2.5h-7L8 19Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+  <path d="M13 11.5c1.6 1.6 1.6 3.4 0 5-1.6-1.6-1.6-3.4 0-5Z" fill="currentColor" />
+</svg>

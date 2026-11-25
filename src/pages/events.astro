@@ -1,0 +1,134 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import { site, events, locations } from "../data/site";
+import { eventDate, time } from "../lib/format";
+
+const loc = (slug: string) => locations.find((l) => l.slug === slug);
+const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const byMonth = new Map<string, typeof events>();
+for (const e of [...events].sort((a, b) => a.date.localeCompare(b.date))) {
+  const [y, m] = e.date.split("-").map(Number);
+  const key = `${months[m - 1]} ${y}`;
+  byMonth.set(key, [...(byMonth.get(key) ?? []), e]);
+}
+---
+
+<Base title="Events" description="Cuppings, brewing classes, a latte art throwdown and slow mornings at Lantern Street Coffee.">
+  <PageHead
+    title="Cuppings, classes and the odd party"
+    intro="Free events are first come. For anything with a price, reply by email to save a place and pay on the day."
+  />
+  <div class="wrap months">
+    {
+      [...byMonth.entries()].map(([month, list]) => (
+        <section class="month" aria-labelledby={`h-${month.replace(" ", "-")}`}>
+          <h2 id={`h-${month.replace(" ", "-")}`}>{month}</h2>
+          <ol>
+            {list.map((e) => {
+              const l = loc(e.where);
+              const subject = `${e.title}, ${eventDate(e.date)}`;
+              return (
+                <li class="event">
+                  <p class="when tnum">
+                    {eventDate(e.date)}
+                    <span class="muted">
+                      {time(e.start)} to {time(e.end)}
+                    </span>
+                  </p>
+                  <div class="what">
+                    <h3>{e.title}</h3>
+                    <p>{e.body}</p>
+                    <p class="meta">
+                      <a href={`/locations#${e.where}`}>{l?.name}</a>
+                      <span class="muted">{l?.street}</span>
+                      <span>{e.price}</span>
+                    </p>
+                  </div>
+                  <div class="rsvp">
+                    {e.rsvp ? (
+                      <a class="btn btn-quiet" href={`mailto:${site.email}?subject=${encodeURIComponent(subject)}`}>
+                        Save a place
+                      </a>
+                    ) : (
+                      <span class="muted">Just turn up</span>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .months {
+    padding-bottom: clamp(64px, 9vw, 112px);
+  }
+  .month + .month {
+    margin-top: 48px;
+  }
+  h2 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-2);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .event {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr) auto;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .when {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    font-weight: 500;
+  }
+  .when .muted {
+    font-weight: 400;
+    font-size: 14px;
+  }
+  .what h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.15;
+  }
+  .what p {
+    margin-top: 8px;
+    color: var(--ink-2);
+    max-width: 38rem;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    font-size: 14px;
+  }
+  .meta span:last-child {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .rsvp {
+    align-self: start;
+    font-size: 14px;
+  }
+  @media (max-width: 860px) {
+    .event {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+</style>

@@ -1,0 +1,183 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import CoffeeBag from "../components/CoffeeBag.astro";
+import RoastStamp from "../components/RoastStamp.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { site, coffees, locations } from "../data/site";
+import { orderUrl } from "../lib/format";
+const mill = locations.find((l) => l.slug === "millrace")!;
+---
+
+<Base
+  title="Roastery and story"
+  description="The coffees we're roasting now at Millrace Yard, with tasting notes, roast dates and producers, plus wholesale for cafes and offices."
+>
+  <PageHead
+    title="Roasted on Millrace Yard, twice a week"
+    intro={`Every bag is roasted on Tuesday or Friday and stamped by hand with the date. Buy beans at either cafe, or at ${mill.street} the afternoon they come out of the roaster.`}
+  />
+
+  <section class="wrap" aria-label="Coffees we're roasting now">
+    <ul class="coffees">
+      {
+        coffees.map((c, i) => (
+          <li id={c.slug} class="coffee">
+            {i === 0 ? (
+              <CoffeeBag coffee={c} class="bag" />
+            ) : null}
+            <div class="body">
+              <div class="top">
+                <div>
+                  <h2 class="display">{c.name}</h2>
+                  <p class="origin">{c.origin}</p>
+                </div>
+                <RoastStamp date={c.roasted} />
+              </div>
+              <p class="blurb">{c.blurb}</p>
+              <p class="notes">{c.notes.join(", ")}</p>
+              <dl class="specs">
+                <div><dt>Producer</dt><dd>{c.producer}</dd></div>
+                <div><dt>Process</dt><dd>{c.process}</dd></div>
+                <div><dt>Altitude</dt><dd class="tnum">{c.altitude}</dd></div>
+                <div><dt>Roast</dt><dd>{c.roast}</dd></div>
+              </dl>
+              <p class="buy">
+                <span class="tnum">{c.price}</span> <span class="muted">for {c.weight}, whole bean or ground to order</span>
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    {orderUrl && <p class="order"><a class="btn btn-primary" href={orderUrl} rel="noopener">Order beans for pickup</a></p>}
+  </section>
+
+  <section class="section wrap story" aria-labelledby="story-h">
+    <h2 id="story-h" class="display">{site.story.title}</h2>
+    <div class="story-body">{site.story.body.map((p) => <p>{p}</p>)}</div>
+  </section>
+
+  <section id="wholesale" class="section wrap wholesale" aria-labelledby="ws-h">
+    <div>
+      <h2 id="ws-h" class="display">{site.wholesale.title}</h2>
+      <p class="lede">{site.wholesale.body}</p>
+      <p class="muted small">Or email <a href={`mailto:${site.wholesaleEmail}`}>{site.wholesaleEmail}</a></p>
+    </div>
+    <ContactForm />
+  </section>
+</Base>
+
+<style>
+  .coffees {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .coffee {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(20px, 3vw, 32px);
+  }
+  .coffee:first-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+  }
+  .coffee :global(.bag) {
+    width: min(100%, 300px);
+    height: auto;
+    justify-self: center;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  h2.display {
+    font-size: clamp(26px, 3vw, 36px);
+  }
+  .origin {
+    margin-top: 4px;
+    color: var(--ink-2);
+  }
+  .blurb {
+    margin-top: 16px;
+    max-width: 34rem;
+  }
+  .notes {
+    margin-top: 8px;
+    font-weight: 500;
+    color: var(--glaze);
+  }
+  .specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+    margin: 20px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .specs dt {
+    color: var(--muted);
+  }
+  .specs dd {
+    margin: 0;
+  }
+  .buy {
+    margin-top: 20px;
+    font-size: 15px;
+  }
+  .buy .tnum {
+    font-size: 20px;
+    font-weight: 500;
+    margin-right: 4px;
+  }
+  .order {
+    margin-top: 24px;
+  }
+  .story {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 24px clamp(32px, 5vw, 72px);
+    margin-top: clamp(64px, 9vw, 112px);
+    border-top: 1px solid var(--line);
+  }
+  .story-body {
+    display: grid;
+    gap: 16px;
+    font-size: 17px;
+    color: var(--ink-2);
+  }
+  .wholesale {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+  }
+  .wholesale .lede {
+    margin: 16px 0;
+  }
+  .small {
+    font-size: 15px;
+  }
+  @media (max-width: 860px) {
+    .coffees,
+    .coffee:first-child,
+    .story,
+    .wholesale {
+      grid-template-columns: 1fr;
+    }
+    .coffee :global(.bag) {
+      width: min(70%, 260px);
+    }
+  }
+</style>

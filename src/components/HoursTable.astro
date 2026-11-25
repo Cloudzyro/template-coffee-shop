@@ -1,0 +1,61 @@
+---
+import type { Hours } from "../data/site";
+import { time } from "../lib/format";
+interface Props { hours: Hours[]; label: string }
+const { hours, label } = Astro.props;
+// Monday first reads more naturally in a table.
+const order = [1, 2, 3, 4, 5, 6, 0];
+---
+
+<table class="hours">
+  <caption class="visually-hidden">{label}</caption>
+  <tbody>
+    {
+      order.map((i) => {
+        const h = hours[i];
+        return (
+          <tr data-day={i}>
+            <th scope="row">{h.day}</th>
+            <td class="tnum">{h.open ? `${time(h.open)} to ${time(h.close)}` : "Closed"}</td>
+          </tr>
+        );
+      })
+    }
+  </tbody>
+</table>
+
+<script>
+  const today = new Date().getDay();
+  document.querySelectorAll<HTMLTableRowElement>(`table.hours tr[data-day="${today}"]`).forEach((tr) => {
+    tr.classList.add("today");
+    tr.setAttribute("aria-current", "date");
+  });
+</script>
+
+<style>
+  .hours {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 400;
+  }
+  th {
+    color: var(--ink-2);
+    width: 45%;
+  }
+  td {
+    text-align: right;
+  }
+  tr.today th,
+  tr.today td {
+    background: var(--raised);
+    color: var(--ink);
+    font-weight: 500;
+  }
+</style>

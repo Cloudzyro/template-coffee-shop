@@ -1,0 +1,102 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import MenuItems from "../components/MenuItems.astro";
+import { menu, dietary } from "../data/site";
+import { orderUrl } from "../lib/format";
+---
+
+<Base title="Menu" description="Espresso, filter, tea and pastries at Lantern Street Coffee, with sizes and prices.">
+  <PageHead title="Menu" intro="The same menu at both cafes. Prices include tax. Tell us about allergies and we'll walk you through the pastry case.">
+    {orderUrl && <p class="order"><a class="btn btn-primary" href={orderUrl} rel="noopener">Order ahead</a></p>}
+  </PageHead>
+
+  <div class="wrap">
+    <div class="sheet">
+      {
+        menu.map((section) => (
+          <section class="group" aria-labelledby={`m-${section.title}`}>
+            <h2 id={`m-${section.title}`} class="display">{section.title}</h2>
+            {section.note && <p class="group-note">{section.note}</p>}
+            <MenuItems items={section.items} />
+          </section>
+        ))
+      }
+    </div>
+    <dl class="key">
+      {
+        Object.entries(dietary).map(([code, label]) => (
+          <div>
+            <dt>{code.toUpperCase()}</dt>
+            <dd>{label}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</Base>
+
+<style>
+  .order {
+    margin-top: 24px;
+  }
+  .sheet {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+  .group {
+    padding: clamp(24px, 4vw, 40px);
+  }
+  .group:nth-child(odd) {
+    border-right: 1px solid var(--line);
+  }
+  .group:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  h2.display {
+    font-size: clamp(26px, 3vw, 34px);
+  }
+  .group-note {
+    margin: 8px 0 24px;
+    font-size: 15px;
+    color: var(--ink-2);
+    max-width: 32rem;
+  }
+  h2 + :global(.items) {
+    margin-top: 24px;
+  }
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 24px 0 clamp(64px, 9vw, 112px);
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .key div {
+    display: flex;
+    gap: 8px;
+  }
+  .key dt {
+    font-weight: 500;
+    color: var(--glaze);
+  }
+  .key dd {
+    margin: 0;
+  }
+  @media (max-width: 860px) {
+    .sheet {
+      grid-template-columns: 1fr;
+    }
+    .group:nth-child(odd) {
+      border-right: 0;
+    }
+    .group + .group {
+      border-top: 1px solid var(--line);
+    }
+  }
+</style>

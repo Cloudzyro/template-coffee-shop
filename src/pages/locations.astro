@@ -1,0 +1,104 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import HoursTable from "../components/HoursTable.astro";
+import MapSketch from "../components/MapSketch.astro";
+import OpenStatus from "../components/OpenStatus.astro";
+import { locations } from "../data/site";
+import { orderUrl } from "../lib/format";
+---
+
+<Base title="Locations and hours" description="Hours, addresses and directions for both Lantern Street Coffee cafes in Halverton.">
+  <PageHead title="Two cafes in Halverton" intro="Both pour the same menu. Millrace Yard is where we roast, so it's the place for fresh beans.">
+    <div class="now"><OpenStatus /></div>
+  </PageHead>
+
+  {
+    locations.map((l, i) => (
+      <section id={l.slug} class:list={["wrap", "loc", { flip: i % 2 === 1 }]} aria-labelledby={`${l.slug}-h`}>
+        <div class="info">
+          <h2 id={`${l.slug}-h`} class="display">{l.name}</h2>
+          <p class="note">{l.note}</p>
+          <address>
+            {l.street}
+            <br />
+            {l.city}, {l.region} {l.postal}
+          </address>
+          <p class="meta">
+            <a href={`tel:${l.phone.replace(/[^\d+]/g, "")}`}>{l.phone}</a>
+            <span class="muted">{l.seats}</span>
+          </p>
+          <div class="links">
+            <a
+              class="btn btn-quiet"
+              href={`https://maps.google.com/?q=${encodeURIComponent(`${l.street}, ${l.city}, ${l.region} ${l.postal}`)}`}
+              rel="noopener"
+            >
+              Directions
+            </a>
+            {orderUrl && <a class="btn btn-primary" href={orderUrl} rel="noopener">Order ahead</a>}
+          </div>
+          <h3>Hours</h3>
+          <HoursTable hours={l.hours} label={`${l.name} hours`} />
+        </div>
+        <MapSketch variant={l.slug} label={`Street map around ${l.street}`} />
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .now {
+    margin-top: 32px;
+    max-width: 32rem;
+  }
+  .loc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+    padding-top: clamp(48px, 7vw, 80px);
+    padding-bottom: clamp(48px, 7vw, 80px);
+    border-top: 1px solid var(--line);
+  }
+  .loc.flip .info {
+    order: 2;
+  }
+  .note {
+    margin-top: 12px;
+    color: var(--ink-2);
+    max-width: 30rem;
+  }
+  address {
+    margin-top: 20px;
+    font-style: normal;
+    font-size: 17px;
+  }
+  .meta {
+    display: grid;
+    gap: 4px;
+    margin-top: 12px;
+    font-size: 15px;
+  }
+  .links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+  h3 {
+    margin: 32px 0 8px;
+    font-size: 17px;
+  }
+  .loc:last-child {
+    margin-bottom: clamp(32px, 5vw, 64px);
+  }
+  @media (max-width: 860px) {
+    .loc {
+      grid-template-columns: 1fr;
+    }
+    .loc.flip .info {
+      order: 0;
+    }
+  }
+</style>

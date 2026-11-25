@@ -1,0 +1,270 @@
+---
+import Base from "../layouts/Base.astro";
+import CoffeeBag from "../components/CoffeeBag.astro";
+import OpenStatus from "../components/OpenStatus.astro";
+import MenuItems from "../components/MenuItems.astro";
+import RoastStamp from "../components/RoastStamp.astro";
+import { site, menu, coffees, events, locations } from "../data/site";
+import { orderUrl, eventDate, time } from "../lib/format";
+
+const highlights = menu.flatMap((s) => s.items.filter((i) => i.highlight));
+const today = new Date().toISOString().slice(0, 10);
+const upcoming = events.filter((e) => e.date >= today).slice(0, 3);
+const shown = upcoming.length ? upcoming : events.slice(-3);
+const where = (slug: string) => locations.find((l) => l.slug === slug)?.name ?? "";
+const house = coffees[0];
+---
+
+<Base>
+  <section class="hero wrap">
+    <div class="hero-text">
+      <h1 class="display">{site.hero.title}</h1>
+      <p class="lede">{site.hero.intro}</p>
+      <div class="status">
+        <OpenStatus />
+      </div>
+      <div class="actions">
+        {orderUrl && <a class="btn btn-primary" href={orderUrl} rel="noopener">Order ahead</a>}
+        <a class:list={["btn", orderUrl ? "btn-quiet" : "btn-primary"]} href="/menu">See the menu</a>
+        {!orderUrl && <a class="btn btn-quiet" href="/locations">Hours and directions</a>}
+      </div>
+    </div>
+    <figure class="hero-bag">
+      <CoffeeBag coffee={house} class="bag" />
+      <figcaption>
+        {house.name}, our house blend. {house.notes.join(", ").toLowerCase()}.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="section wrap menu-preview" aria-labelledby="menu-h">
+    <div class="split">
+      <div>
+        <h2 id="menu-h" class="display">What people come back for</h2>
+        <p class="lede">The full menu has espresso, filter, tea and a pastry case from the bakery two blocks over.</p>
+        <p><a class="link-arrowless" href="/menu">The whole menu</a></p>
+      </div>
+      <div class="card">
+        <MenuItems items={highlights} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap story" aria-labelledby="story-h">
+    <h2 id="story-h" class="display">{site.story.title}</h2>
+    <div class="story-body">
+      {site.story.body.map((p) => <p>{p}</p>)}
+    </div>
+    <dl class="facts tnum">
+      <div><dt>Opened</dt><dd>2014</dd></div>
+      <div><dt>Roast days</dt><dd>Tuesday and Friday</dd></div>
+      <div><dt>Batch size</dt><dd>12 kg</dd></div>
+      <div><dt>On the shelf now</dt><dd>{coffees.length} coffees</dd></div>
+    </dl>
+  </section>
+
+  <section class="section wrap shelf" aria-labelledby="shelf-h">
+    <div class="shelf-head">
+      <h2 id="shelf-h" class="display">On the roastery shelf</h2>
+      <a class="link-arrowless" href="/roastery">Tasting notes and wholesale</a>
+    </div>
+    <ul class="beans">
+      {
+        coffees.map((c) => (
+          <li>
+            <RoastStamp date={c.roasted} size={64} />
+            <div>
+              <h3>{c.name}</h3>
+              <p class="muted">{c.origin}</p>
+              <p>{c.notes.join(", ")}</p>
+            </div>
+            <span class="tnum price">{c.price}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section wrap events" aria-labelledby="events-h">
+    <div class="shelf-head">
+      <h2 id="events-h" class="display">Coming up</h2>
+      <a class="link-arrowless" href="/events">All events</a>
+    </div>
+    <ol class="event-list">
+      {
+        shown.map((e) => (
+          <li>
+            <p class="when tnum">{eventDate(e.date)}<span class="muted">{time(e.start)} to {time(e.end)}</span></p>
+            <div>
+              <h3>{e.title}</h3>
+              <p class="muted">{where(e.where)}, {e.price}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+    padding-top: clamp(48px, 7vw, 80px);
+    padding-bottom: clamp(48px, 7vw, 88px);
+  }
+  .hero-text .lede {
+    margin-top: 24px;
+  }
+  .status {
+    margin-top: 32px;
+    max-width: 32rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .hero-bag {
+    margin: 0;
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+  }
+  .hero-bag :global(.bag) {
+    width: min(100%, 380px);
+    height: auto;
+    transform: rotate(2deg);
+  }
+  figcaption {
+    font-size: 14px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+  .split .lede {
+    margin: 16px 0 20px;
+  }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(20px, 3vw, 32px);
+  }
+
+  .story {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 24px clamp(32px, 5vw, 72px);
+  }
+  .story-body {
+    display: grid;
+    gap: 16px;
+    font-size: 17px;
+    color: var(--ink-2);
+    max-width: 38rem;
+  }
+  .facts {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    gap: 24px;
+    margin: 16px 0 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .facts dt {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .facts dd {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .shelf-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .beans {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 48px;
+  }
+  .beans li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 20px;
+    align-items: center;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+  }
+  .beans h3 {
+    font-size: 18px;
+  }
+  .beans p {
+    font-size: 15px;
+  }
+  .price {
+    font-weight: 500;
+  }
+
+  .event-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .event-list li {
+    display: grid;
+    grid-template-columns: 16rem 1fr;
+    gap: 24px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+  }
+  .when {
+    display: grid;
+    font-weight: 500;
+  }
+  .when .muted {
+    font-weight: 400;
+    font-size: 14px;
+  }
+
+  @media (max-width: 860px) {
+    .hero,
+    .split,
+    .story {
+      grid-template-columns: 1fr;
+    }
+    .hero-bag :global(.bag) {
+      width: min(80%, 320px);
+    }
+    .facts {
+      grid-column: 1;
+      grid-template-columns: repeat(2, auto);
+    }
+    .beans {
+      grid-template-columns: 1fr;
+    }
+    .event-list li {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>

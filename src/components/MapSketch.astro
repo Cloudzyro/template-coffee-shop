@@ -1,0 +1,59 @@
+---
+// A simple drawn street map for each cafe. Replace with an embedded map if you like.
+interface Props { variant: "lantern-street" | "millrace" | string; label: string }
+const { variant, label } = Astro.props;
+const isMill = variant === "millrace";
+---
+
+<svg class="map" viewBox="0 0 480 300" role="img" aria-label={label}>
+  <rect width="480" height="300" fill="#ebe3d5" />
+  {
+    isMill ? (
+      <>
+        <path d="M-10 210 C 120 190 200 250 300 225 S 440 180 500 196 L500 300 L-10 300 Z" fill="#c9d6d0" />
+        <path d="M-10 210 C 120 190 200 250 300 225 S 440 180 500 196" fill="none" stroke="#a9bcb4" stroke-width="2" />
+        <g fill="#f6f1e6">
+          <rect x="20" y="24" width="120" height="70" rx="4" />
+          <rect x="160" y="24" width="150" height="70" rx="4" />
+          <rect x="330" y="24" width="130" height="70" rx="4" />
+          <rect x="20" y="114" width="120" height="66" rx="4" />
+          <rect x="160" y="114" width="96" height="74" rx="4" />
+          <rect x="330" y="114" width="130" height="58" rx="4" />
+        </g>
+        <rect x="262" y="114" width="48" height="74" rx="4" fill="#d9c9ae" />
+        <text x="160" y="16" font-size="11" fill="#766c5f" font-family="Rethink Sans Variable, sans-serif">Foundry Street</text>
+        <text x="22" y="262" font-size="11" fill="#5f7a70" font-family="Rethink Sans Variable, sans-serif">Millrace canal</text>
+        <g transform="translate(286 150)">
+          <circle r="16" fill="#2f5a4c" />
+          <circle r="6" fill="#f6f1e6" />
+        </g>
+      </>
+    ) : (
+      <>
+        <g fill="#f6f1e6">
+          <rect x="20" y="20" width="130" height="96" rx="4" />
+          <rect x="174" y="20" width="130" height="96" rx="4" />
+          <rect x="328" y="20" width="132" height="96" rx="4" />
+          <rect x="20" y="164" width="130" height="116" rx="4" />
+          <rect x="174" y="164" width="130" height="116" rx="4" />
+          <rect x="328" y="164" width="132" height="116" rx="4" />
+        </g>
+        <rect x="350" y="190" width="88" height="66" rx="4" fill="#cfdccd" />
+        <text x="22" y="146" font-size="11" fill="#766c5f" font-family="Rethink Sans Variable, sans-serif">Lantern Street</text>
+        <text x="356" y="228" font-size="11" fill="#5f7a70" font-family="Rethink Sans Variable, sans-serif">Ashby Park</text>
+        <g transform="translate(239 140)">
+          <circle r="16" fill="#2f5a4c" />
+          <circle r="6" fill="#f6f1e6" />
+        </g>
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .map {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+  }
+</style>

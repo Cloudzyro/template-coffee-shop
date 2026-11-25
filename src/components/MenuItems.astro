@@ -1,0 +1,106 @@
+---
+// One menu line: name, dotted leader, price (or a price per size).
+import { dietary, type MenuItem } from "../data/site";
+interface Props { items: MenuItem[] }
+const { items } = Astro.props;
+---
+
+<ul class="items">
+  {
+    items.map((item) => (
+      <li>
+        <div class="line">
+          <span class="name">
+            {item.name}
+            {item.tags?.length ? (
+              <span class="tags">
+                {item.tags.map((t) => (
+                  <abbr title={dietary[t]}>{t.toUpperCase()}</abbr>
+                ))}
+              </span>
+            ) : null}
+          </span>
+          <span class="leader" aria-hidden="true" />
+          <span class="price tnum">
+            {item.sizes
+              ? item.sizes.map((s) => (
+                  <span class="size">
+                    <span class="muted">{s.label}</span> {s.price}
+                  </span>
+                ))
+              : item.price}
+          </span>
+        </div>
+        {item.note && <p class="note">{item.note}</p>}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+  .line {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .name {
+    font-size: 17px;
+    font-weight: 500;
+  }
+  .leader {
+    flex: 1;
+    min-width: 24px;
+    border-bottom: 1.5px dotted var(--line-strong);
+    transform: translateY(-4px);
+  }
+  .price {
+    display: inline-flex;
+    gap: 12px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .size .muted {
+    font-size: 13px;
+  }
+  .tags {
+    display: inline-flex;
+    gap: 4px;
+    margin-left: 8px;
+    vertical-align: 2px;
+  }
+  abbr {
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--glaze);
+    border: 1px solid rgba(47, 90, 76, 0.35);
+    border-radius: 4px;
+    padding: 0 4px;
+    line-height: 16px;
+  }
+  .note {
+    margin-top: 2px;
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 30rem;
+  }
+  @media (max-width: 480px) {
+    .line {
+      flex-wrap: wrap;
+    }
+    .leader {
+      display: none;
+    }
+    .price {
+      width: 100%;
+      color: var(--ink-2);
+    }
+  }
+</style>
