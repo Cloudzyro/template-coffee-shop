@@ -17,7 +17,7 @@ const year = new Date().getFullYear();
           <p>
             {l.street}
             <br />
-            {l.city}, {l.region} {l.postal}
+            {l.city} {l.postal}
           </p>
           <p><a href={`tel:${l.phone.replace(/[^\d+]/g, "")}`}>{l.phone}</a></p>
         </div>

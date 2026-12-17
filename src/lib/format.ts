@@ -9,16 +9,16 @@ function parts(iso: string) {
   return { y, m, d, weekday: days[new Date(Date.UTC(y, m - 1, d)).getUTCDay()] };
 }
 
-/** November 20, 2026 */
+/** 20 November 2026 */
 export const longDate = (iso: string) => {
   const p = parts(iso);
-  return `${months[p.m - 1]} ${p.d}, ${p.y}`;
+  return `${p.d} ${months[p.m - 1]} ${p.y}`;
 };
 
-/** Saturday, December 5 */
+/** Saturday 5 December */
 export const eventDate = (iso: string) => {
   const p = parts(iso);
-  return `${p.weekday}, ${months[p.m - 1]} ${p.d}`;
+  return `${p.weekday} ${p.d} ${months[p.m - 1]}`;
 };
 
 /** { month: "Nov", day: "20", year: "26" } for the roast stamp */
@@ -27,13 +27,13 @@ export const stampDate = (iso: string) => {
   return { month: shortMonths[p.m - 1], day: String(p.d), year: String(p.y).slice(2) };
 };
 
-/** 06:30 to 6:30 am, 17:00 to 5 pm */
+/** 06:30 to 6.30am, 17:00 to 5pm */
 export const time = (hhmm?: string) => {
   if (!hhmm) return "";
   const [h, m] = hhmm.split(":").map(Number);
   const suffix = h >= 12 ? "pm" : "am";
   const hour = h % 12 || 12;
-  return m ? `${hour}:${String(m).padStart(2, "0")} ${suffix}` : `${hour} ${suffix}`;
+  return m ? `${hour}.${String(m).padStart(2, "0")}${suffix}` : `${hour}${suffix}`;
 };
 
 export const orderUrl = (import.meta.env.PUBLIC_ORDER_URL as string | undefined) || site.orderUrl || "";

@@ -15,8 +15,8 @@ No gradients on chrome, glows, gradient text, emoji, pill badges, uppercase trac
 
 ## Direction
 
-- Product: two neighborhood cafes and a small roastery in Halverton, for regulars checking hours and the menu, and for people buying beans
-- Character: neighborly, unfussy, a little bookish
+- Product: two neighbourhood cafes and a small roastery in Sheffield, for regulars checking hours and the menu, and for people buying beans
+- Character: neighbourly, unfussy, a little bookish
 - World: kraft paper bags, roast labels, glazed ceramic, shelves of books; kraft-tinted warm neutrals with glaze green as the one accent
 - Moments: the drawn kraft bag with its printed roast label in the hero and on the roastery page
 - Signature: the round, hand-stamped roast date, used only on coffees

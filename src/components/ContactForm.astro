@@ -4,7 +4,7 @@
 import { site } from "../data/site";
 
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? "";
-const subject = `Wholesale inquiry for ${site.name}`;
+const subject = `Wholesale enquiry for ${site.name}`;
 ---
 
 <form
@@ -42,10 +42,10 @@ const subject = `Wholesale inquiry for ${site.name}`;
     <label class="field">
       <span>Coffee a week</span>
       <select name="volume">
-        <option>Under 5 lb</option>
-        <option>5 to 20 lb</option>
-        <option>20 to 50 lb</option>
-        <option>More than 50 lb</option>
+        <option>Under 2 kg</option>
+        <option>2 to 10 kg</option>
+        <option>10 to 25 kg</option>
+        <option>More than 25 kg</option>
       </select>
     </label>
   </div>

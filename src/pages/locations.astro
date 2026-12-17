@@ -8,8 +8,8 @@ import { locations } from "../data/site";
 import { orderUrl } from "../lib/format";
 ---
 
-<Base title="Locations and hours" description="Hours, addresses and directions for both Lantern Street Coffee cafes in Halverton.">
-  <PageHead title="Two cafes in Halverton" intro="Both pour the same menu. Millrace Yard is where we roast, so it's the place for fresh beans.">
+<Base title="Locations and hours" description="Hours, addresses and directions for both Tallow Lane Coffee cafes in Sheffield.">
+  <PageHead title="Two cafes in Sheffield" intro="Both pour the same menu. Millrace Yard is where we roast, so it's the place for fresh beans.">
     <div class="now"><OpenStatus /></div>
   </PageHead>
 
@@ -22,7 +22,7 @@ import { orderUrl } from "../lib/format";
           <address>
             {l.street}
             <br />
-            {l.city}, {l.region} {l.postal}
+            {l.city} {l.postal}
           </address>
           <p class="meta">
             <a href={`tel:${l.phone.replace(/[^\d+]/g, "")}`}>{l.phone}</a>
@@ -31,7 +31,7 @@ import { orderUrl } from "../lib/format";
           <div class="links">
             <a
               class="btn btn-quiet"
-              href={`https://maps.google.com/?q=${encodeURIComponent(`${l.street}, ${l.city}, ${l.region} ${l.postal}`)}`}
+              href={`https://maps.google.com/?q=${encodeURIComponent(`${l.street}, ${l.city} ${l.postal}`)}`}
               rel="noopener"
             >
               Directions
